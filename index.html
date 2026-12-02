@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شركة نص استكان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ضحكة عراقية بجدية شركة نفط — بيان رسمي لشركة مفلسة
+   IDEA: موقع عمل نفطي بالبصرة وقت الغروب، وبطاقة دخول (Gate Pass) لكل موظف
+   PICTURE: مشهد السايت يكبر مع الموظفين: استكان نص مليان، بئر، مصفاة، منجم، برج
+   COLOUR: سما غروب برتقالي، كحلي هودي علي، أحمر چاي، ذهبي الميدالية
+   TYPE: Lalezar للعناوين، Cairo للنص. LAYOUT: مشهد كامل بالأعلى ثم شرائط */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ee,#0f1528);--ink:light-dark(#1d2a52,#f3ecdf);--mute:light-dark(#5d6582,#a9b0c9);
+--navy:#1d2a52;--tea:#d6452b;--gold:#f5b33c;--sand:light-dark(#efd3a2,#3a3550);--card:light-dark(#ffffff,#18203b);--line:light-dark(#ead9bd,#2b3558);
+--sky1:light-dark(#ff9a4d,#0b1230);--sky2:light-dark(#ffd9a0,#28305e);--dune:light-dark(#e9b978,#2a2a4a);--ground:light-dark(#e7c48c,#33304b);--star:light-dark(#fff0,#fff);--sun:light-dark(#fff3c4,#f3ecdf);--lockc:light-dark(#1d2a52,#f3ecdf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}p{margin:0 0 1em}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Lalezar,Cairo;font-size:22px;text-decoration:none}
+nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto}
+nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:#ffffff1f}
+/* scene */
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 70%);overflow:hidden}
+.fig{position:relative;height:clamp(280px,31.25vw,560px);margin-top:-10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.over{max-width:1240px;margin:auto;padding:clamp(22px,3vw,44px) max(5vw,16px) 0}
+.over h1{font-size:clamp(34px,5.4vw,64px);color:#fff;text-shadow:0 3px 0 #1d2a5288}
+.over .sub{color:#fff;font-weight:600;font-size:clamp(16px,1.6vw,19px);max-width:34em;text-shadow:0 1px 6px #0006}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;pointer-events:auto}
+.chip{background:#1d2a52e6;color:#fff;border-radius:14px;padding:8px 14px;line-height:1.25}
+.chip b{display:block;font-size:clamp(20px,2.4vw,28px);font-family:Lalezar,Cairo;font-weight:400}
+.chip small{font-size:13px;opacity:.85}.chip.debt b{color:#ffb4a6}
+.fig>canvas{position:absolute;inset:0;display:block;touch-action:pan-y}
+.tip3d{position:absolute;transform:translate(-50%,-100%);background:#1d2a52;color:#fff;font-weight:800;padding:4px 10px;border-radius:9px;pointer-events:none;direction:ltr;font-size:14px;white-space:nowrap}
+.zoom3d{position:absolute;bottom:10px;right:12px;display:flex;gap:6px}.zoom3d button{min-height:44px;width:44px;padding:0;font-size:24px;line-height:1;background:#1d2a52e6;border-radius:12px}
+.stamp{position:absolute;left:10px;top:262px;transform:rotate(-12deg);border:3px solid #8a3fd1;color:#8a3fd1;border-radius:10px;padding:4px 10px;font-weight:800;font-size:13px;line-height:1.3;text-align:center;background:#ffffffd9}
+.hint3d{position:absolute;bottom:10px;left:12px;font-size:13px;color:#1d2a52;background:#ffffffcc;border-radius:9px;padding:3px 10px;display:none}.is3d .hint3d{display:block}
+.walker{cursor:pointer}.walker:focus{outline:none}.walker:focus .tag,.walker:hover .tag{opacity:1}
+.tag{opacity:0;transition:opacity .2s}
+/* stages */
+.road{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:18px}
+.st{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.st .n{font-family:Lalezar,Cairo;font-size:20px}.st small{display:block;color:var(--mute);font-size:13px}
+.st.done{border-color:var(--gold)}.st.now{border-color:var(--tea);background:linear-gradient(var(--card),light-dark(#ffe9dd,#2b2340))}
+.st.lock{opacity:.6}
+.meter{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:14px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--tea));border-radius:9px}
+/* search + badge */
+.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+form.s{display:flex;gap:8px;margin-top:12px}
+input{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%;direction:ltr;text-align:right}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:inherit;font-weight:800;min-height:46px;padding:10px 18px;border:0;border-radius:12px;background:var(--tea);color:#fff;cursor:pointer;white-space:nowrap}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.badge{position:relative;max-width:340px;margin:auto;background:var(--card);border-radius:22px;box-shadow:0 18px 40px #1d2a5233;overflow:hidden;border:1px solid var(--line);transform:rotate(-2deg)}
+.badge::before{content:"";position:absolute;top:-60px;left:50%;width:26px;height:80px;background:var(--tea);transform:translateX(-50%)}
+.badge .top{background:var(--navy);color:#fff;padding:22px 18px 12px;text-align:center;font-family:Lalezar,Cairo;font-size:19px}
+.badge .hole{width:60px;height:10px;border-radius:9px;background:var(--bg);margin:0 auto 10px}
+.badge .ph{display:flex;justify-content:center;background:linear-gradient(var(--sky2),var(--sand));padding:10px 0 0}
+.badge .ph svg{width:150px;height:200px}
+.badge .info{padding:14px 18px 18px}.badge .nm{font-weight:800;font-size:20px;direction:ltr;text-align:center}
+.badge dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0;font-size:15px}.badge dt{color:var(--mute)}.badge dd{margin:0;font-weight:700}
+.rank{display:inline-block;padding:3px 12px;border-radius:99px;color:#fff;font-weight:800;font-size:14px}
+.share{width:100%;margin-top:10px;background:var(--navy)}
+.note{font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+/* ranks & lists */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:10px 0}
+.row .bar{height:16px;background:var(--line);border-radius:9px;overflow:hidden}.row .bar i{display:block;height:100%;border-radius:9px}
+.row span:last-child{text-align:left;font-weight:800;font-variant-numeric:tabular-nums}
+ol.lb{list-style:none;padding:0;margin:0}
+ol.lb li{display:grid;grid-template-columns:2em 44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer}
+ol.lb li:nth-child(odd){background:light-dark(#fff1dc,#18203b)}ol.lb li:hover{outline:2px solid var(--gold)}
+ol.lb .u{direction:ltr;text-align:right;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol.lb svg{width:44px;height:56px}.pts{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hires{display:flex;gap:6px;flex-wrap:wrap}.hires button{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:4px 8px;min-height:44px;direction:ltr;font-weight:600}
+.empty{color:var(--mute);background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:18px}
+/* join */
+.join{background:var(--navy);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.step{background:#ffffff12;border-radius:18px;padding:18px}.step b{font-family:Lalezar,Cairo;font-size:42px;color:var(--gold);font-weight:400;line-height:1}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:14px;background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+.demo{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.road{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fleet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.veh{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px}
+.veh svg{width:100%;height:70px}.veh b{font-family:Lalezar,Cairo;font-weight:400;font-size:22px}.veh small{color:var(--mute);font-size:14px}
+.tagr{justify-self:start;background:var(--tea);color:#fff;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800}
+.drv{margin-top:14px;border:2px dashed var(--gold);border-radius:16px;padding:14px 16px;background:light-dark(#fff6e3,#1d2440)}
+@media(max-width:900px){.fleet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.find,.cols,.steps{grid-template-columns:minmax(0,1fr)}.road{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 6h20l-3 30H13z" fill="#ffffff22" stroke="#fff" stroke-width="2"/><path d="M11.6 21h16.8l-1.5 15H13.1z" fill="#d6452b"/><path d="M29 12c6 0 6 9 0 9" fill="none" stroke="#fff" stroke-width="2"/></svg>نص استكان</a>
+ <nav><a href="#site">السايت</a><a href="#fleet">الأسطول</a><a href="#find">بطاقتك</a><a href="#team">الموظفين</a><a href="#join">شلون تتوظف</a></nav>
+</div></header>
+
+<section class="hero" id="top">
+ <div class="over">
+   <h1>شركة نص استكان للصناعات الثقيلة</h1>
+   <p class="sub">علي ورث شركة مديونة لراسها، ما بيها غير نص استكان چاي. نبنيها وياكم من الصفر: كل متابع يصير موظف، وكل تعليق ترقية.</p>
+   <div class="stats">
+    <div class="chip"><small>الموظفين</small><b id="sEmp">0</b></div>
+    <div class="chip debt"><small>الدين المتبقي (دينار)</small><b id="sDebt">0</b></div>
+    <div class="chip"><small>المرحلة</small><b id="sStage">-</b></div>
+   </div>
+  </div>
+ <div class="fig" id="site"><svg id="scene" viewBox="0 200 1600 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="سايت الشركة وموظفيها"></svg><span class="hint3d">اسحب حتى تلف بالسايت، واضغط على أي موظف</span></div>
+</section>
+
+<section class="band"><div class="wrap">
+ <h2>مراحل الإمبراطورية</h2>
+ <p id="nextTxt">كل ما يزيد الموظفين، يفتح بالسايت مبنى جديد.</p>
+ <div class="meter" aria-hidden="true"><i id="nextBar" style="width:0"></i></div>
+ <div class="road" id="road"></div>
+</div></section>
+
+<section class="band" id="fleet"><div class="wrap">
+ <h2>أسطول النقل والتأجير</h2>
+ <p>سيارات الشركة اللي نأجرها ويا سواقها: كل ما تكبر الشركة، يكبر الأسطول.</p>
+ <div class="fleet">
+  <div class="veh"><svg viewBox="0 0 160 70" aria-hidden="true"><rect x="14" y="16" width="92" height="34" rx="3" fill="#cfd6e6" stroke="#1d2a52" stroke-width="3"/><path d="M106 26h24l14 14v10h-38z" fill="#2f7de1" stroke="#1d2a52" stroke-width="3"/><path d="M114 30h14l8 9h-22z" fill="#9fd3ff"/><circle cx="34" cy="58" r="8" fill="#23232b"/><circle cx="34" cy="58" r="3" fill="#9aa3b5"/><circle cx="54" cy="58" r="8" fill="#23232b"/><circle cx="54" cy="58" r="3" fill="#9aa3b5"/><circle cx="128" cy="58" r="8" fill="#23232b"/><circle cx="128" cy="58" r="3" fill="#9aa3b5"/></svg><b>شاحنات نقل</b><small>نقل بضاعة ومواد بين المحافظات</small><span class="tagr">للتأجير</span></div>
+  <div class="veh"><svg viewBox="0 0 160 70" aria-hidden="true"><rect x="118" y="22" width="30" height="28" rx="3" fill="#d6452b" stroke="#1d2a52" stroke-width="3"/><rect x="132" y="27" width="12" height="10" fill="#9fd3ff"/><path d="M8 48h96l10-8h6v10H8z" fill="#1d2a52"/><rect x="26" y="26" width="64" height="20" fill="#e8792b"/><circle cx="20" cy="58" r="8" fill="#23232b"/><circle cx="20" cy="58" r="3" fill="#9aa3b5"/><circle cx="34" cy="58" r="8" fill="#23232b"/><circle cx="34" cy="58" r="3" fill="#9aa3b5"/><circle cx="124" cy="58" r="8" fill="#23232b"/><circle cx="124" cy="58" r="3" fill="#9aa3b5"/><circle cx="140" cy="58" r="8" fill="#23232b"/><circle cx="140" cy="58" r="3" fill="#9aa3b5"/></svg><b>تريلات لوبد</b><small>لنقل المعدات الثقيلة والحاويات</small><span class="tagr">للتأجير</span></div>
+  <div class="veh"><svg viewBox="0 0 160 70" aria-hidden="true"><rect x="40" y="30" width="56" height="22" rx="4" fill="#f5b33c" stroke="#1d2a52" stroke-width="3"/><path d="M50 30V8h36v22" fill="none" stroke="#23232b" stroke-width="4"/><path d="M104 6v50M112 6v50" stroke="#9aa3b5" stroke-width="5"/><path d="M106 50h40" stroke="#9aa3b5" stroke-width="4"/><rect x="118" y="30" width="24" height="18" fill="#d6452b"/><circle cx="54" cy="58" r="8" fill="#23232b"/><circle cx="54" cy="58" r="3" fill="#9aa3b5"/><circle cx="90" cy="58" r="8" fill="#23232b"/><circle cx="90" cy="58" r="3" fill="#9aa3b5"/></svg><b>شوكيات</b><small>تحميل وتنزيل بالمخازن والسايتات</small><span class="tagr">للتأجير</span></div>
+  <div class="veh"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M20 50V36h40l14-14h30l10 14h26v14z" fill="#f4f4f6" stroke="#1d2a52" stroke-width="3"/><path d="M78 26h24l7 10H72z" fill="#9fd3ff"/><circle cx="42" cy="58" r="8" fill="#23232b"/><circle cx="42" cy="58" r="3" fill="#9aa3b5"/><circle cx="118" cy="58" r="8" fill="#23232b"/><circle cx="118" cy="58" r="3" fill="#9aa3b5"/></svg><b>بيكبات</b><small>خدمة ونقل خفيف للسايت</small><span class="tagr">للتأجير</span></div>
+ </div>
+ <div class="drv"><b>مطلوب سواق — قريباً.</b> باب التعيين بقسم السواق راح ينفتح بالمراحل الجاية، والأولوية للموظفين الأكثر تفاعلاً.</div>
+</div></section>
+
+<section class="band" id="find" style="background:light-dark(#fff1dc,#141b33)"><div class="wrap find">
+ <div>
+  <h2>طلّع بطاقتك الوظيفية</h2>
+  <p>اكتب يوزرك بالإنستغرام، وتطلعلك بطاقة الدخول مالتك: رقمك، رتبتك، وشگد باقيلك للترقية.</p>
+  <form class="s" id="sf"><label class="sr" for="q" hidden>اليوزر</label><input id="q" placeholder="@username" autocomplete="off" spellcheck="false"><button>طلّع البطاقة</button></form>
+  <p class="demo" id="msg" aria-live="polite"></p>
+ </div>
+ <div id="badge"></div>
+</div></section>
+
+<section class="band" id="team"><div class="wrap cols">
+ <div>
+  <h2>الهيكل الوظيفي</h2>
+  <div id="ranks"></div>
+  <p class="demo">الترقية بالنقاط: كل تعليق 3 نقاط، وكل لايك نقطة.</p>
+ </div>
+ <div>
+  <h2>موظفين الشهر</h2>
+  <ol class="lb" id="lb"></ol>
+  <h3 style="margin-top:22px;font-size:24px">آخر التعيينات</h3>
+  <div class="hires" id="hires"></div>
+ </div>
+</div></section>
+
+<section class="band join" id="join"><div class="wrap">
+ <h2>شلون تتوظف؟</h2>
+ <div class="steps">
+  <div class="step"><b>١</b><p>تابع الحساب <span dir="ltr" id="igName">@ai.aliiq</span> على الإنستغرام.</p></div>
+  <div class="step"><b>٢</b><p>علّق «<span id="kw">وظفني</span>» على آخر بوست. التوظيف ينزل بالتحديث الجاي.</p></div>
+  <div class="step"><b>٣</b><p>ارجع هنا، اكتب يوزرك، وطلّع بطاقتك. وكل ما تعلّق أكثر، تترقى أسرع.</p></div>
+ </div>
+ <a class="cta" id="igLink" href="https://instagram.com/ai.aliiq">افتح الحساب بالإنستغرام</a>
+</div></section>
+
+<footer>
+ <p id="upd"></p>
+ <p class="demo" id="demoLine"><button class="ghost" id="demoBtn" type="button">جرّب الموقع بـ 400 موظف تجريبي</button></p>
+</footer>
+
+<script>
+{
+const RANKS=[
+ {n:'عامل',min:0,c:'#e8792b',note:'أهلاً بيك بالسايت. استلم الخوذة والچاي على حسابك.'},
+ {n:'فني',min:6,c:'#d9a400',note:'بديت تنعرف بالسايت. لا تبطّل التعليق.'},
+ {n:'مهندس',min:21,c:'#2f7de1',note:'مهندس رسمي، بس الراتب بعده نص استكان.'},
+ {n:'مشرف',min:60,c:'#1f9d6b',note:'تشرف على العمال، والعمال يشرفون على الچاي.'},
+ {n:'مدير',min:150,c:'#8a3fd1',note:'من كبار الإدارة. مكتبك جنب مكتب علي.'}];
+const STAGES=[
+ {n:'نص استكان',at:0,k:'stall'},{n:'كشك چاي',at:50,k:'kiosk'},{n:'ورشة حدادة',at:200,k:'shop'},
+ {n:'بئر نفط',at:1000,k:'pump'},{n:'مصفاة',at:5000,k:'refinery'},{n:'منجم ذهب',at:20000,k:'mine'},{n:'الإمبراطورية',at:100000,k:'tower'}];
+const SKIN=['#f5d0b0','#e9b48a','#d39b6c','#b97c50','#8d5a36'],HAIR=['#1b1b1f','#3a2416','#5a3a22','#2d2d35'];
+const $=s=>document.querySelector(s),fmt=n=>Number(n).toLocaleString('ar-IQ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA={company:{instagram:'ai.aliiq',keyword:'وظفني',startDebt:250000000},updated:'',employees:[]},EMP=[],IDX=new Map(),demo=false;
+
+function hash(s){let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function pts(e){return e.c*3+e.l}
+function rankOf(p){let r=0;RANKS.forEach((x,i)=>{if(p>=x.min)r=i});return r}
+function stageOf(n){let s=0;STAGES.forEach((x,i)=>{if(n>=x.at)s=i});return s}
+
+/* كاركتر الموظف: يتولد من اليوزر، واللبس حسب الرتبة */
+function charSVG(seed,r){
+ const h=hash(seed),sk=SKIN[h%5],hr=HAIR[(h>>>3)%4],vest=RANKS[r].c,stache=(h>>>5)%3!==0,glass=(h>>>7)%5===0,beard=(h>>>9)%4===0,smile=(h>>>11)%2,mgr=r===4;
+ const helmet=mgr?'':`<path d="M24 40a26 24 0 0 1 52 0z" fill="${r===2?'#fff':r===3?'#1f9d6b':'#ffd23f'}" stroke="#1d2a52" stroke-width="3"/><rect x="18" y="38" width="64" height="7" rx="3.5" fill="${r===2?'#fff':r===3?'#1f9d6b':'#ffd23f'}" stroke="#1d2a52" stroke-width="3"/>`;
+ const hair=mgr?`<path d="M26 44q2-22 24-22t24 22q-6-10-24-10t-24 10z" fill="${hr}"/>`:'';
+ return `<svg viewBox="0 0 100 140" aria-hidden="true"><ellipse cx="50" cy="136" rx="26" ry="4" fill="#0002"/>
+ <rect x="36" y="108" width="11" height="26" rx="5" fill="#1d2a52"/><rect x="53" y="108" width="11" height="26" rx="5" fill="#1d2a52"/>
+ <path d="M28 78q0-12 22-12t22 12v34H28z" fill="${mgr?'#1d2a52':'#3b4f86'}"/>
+ ${mgr?'<path d="M50 68l-5 8 5 28 5-28z" fill="#d6452b"/>':`<path d="M28 80q0-12 10-13l6 45H28zM72 80q0-12-10-13l-6 45h16z" fill="${vest}"/><rect x="28" y="92" width="16" height="4" fill="#fff9"/><rect x="56" y="92" width="16" height="4" fill="#fff9"/>`}
+ <rect x="19" y="72" width="11" height="32" rx="5.5" fill="${mgr?'#1d2a52':vest}"/><rect x="70" y="72" width="11" height="32" rx="5.5" fill="${mgr?'#1d2a52':vest}"/>
+ <circle cx="24.5" cy="106" r="6" fill="${sk}"/><circle cx="75.5" cy="106" r="6" fill="${sk}"/>
+ <ellipse cx="50" cy="48" rx="23" ry="24" fill="${sk}"/>${hair}
+ ${beard?`<path d="M28 52q2 20 22 20t22-20q-4 10-22 10t-22-10z" fill="${hr}"/>`:''}
+ ${smile?'<path d="M39 48q4-4 8 0M53 48q4-4 8 0" stroke="#1d2a52" stroke-width="2.6" fill="none" stroke-linecap="round"/>':'<circle cx="43" cy="48" r="2.8" fill="#1d2a52"/><circle cx="57" cy="48" r="2.8" fill="#1d2a52"/>'}
+ ${glass?'<g fill="#dff1ff9a" stroke="#1d2a52" stroke-width="2.4"><rect x="35" y="42" width="13" height="11" rx="4"/><rect x="52" y="42" width="13" height="11" rx="4"/></g><path d="M48 47h4" stroke="#1d2a52" stroke-width="2.4"/>':''}
+ <circle cx="38" cy="56" r="3" fill="#ff8f8f88"/><circle cx="62" cy="56" r="3" fill="#ff8f8f88"/>
+ ${stache?`<path d="M41 58q9-5 18 0q-9 3-18 0z" fill="${hr}"/>`:''}<path d="M45 62q5 3 10 0" stroke="#1d2a52" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+ ${helmet}</svg>`;
+}
+
+/* المشهد */
+function bld(k,on){
+ const g=on?'':' opacity=".28" stroke-dasharray="6 6"';
+ const B={
+ stall:`<g transform="translate(700 420)"${g}><rect x="-120" y="60" width="240" height="90" rx="8" fill="#8a4b2a"/><rect x="-130" y="40" width="260" height="26" rx="6" fill="#d6452b"/><path d="M-60-110h120l-18 150h-84z" fill="#ffffff55" stroke="#fff" stroke-width="6"/><path d="M-51-35h102l-9 75h-84z" fill="#c8501e"/><path d="M62-80c46 0 46 70 0 70" fill="none" stroke="#fff" stroke-width="8"/><text x="0" y="118" fill="#fff" font-size="26" text-anchor="middle" font-family="Lalezar,Cairo">الإدارة العامة</text></g>`,
+ kiosk:`<g transform="translate(470 450)"${g}><rect x="-70" y="20" width="140" height="120" fill="#f5b33c"/><path d="M-85 25h170l-20-40h-130z" fill="#1d2a52"/><rect x="-45" y="50" width="90" height="50" fill="#fff8"/><text x="0" y="12" fill="#fff" font-size="20" text-anchor="middle" font-family="Lalezar,Cairo">كشك چاي</text></g>`,
+ shop:`<g transform="translate(270 430)"${g}><path d="M-110 160V40l110-60 110 60v120z" fill="#5d6582"/><rect x="-40" y="80" width="80" height="80" fill="#2a3355"/><circle cx="70" cy="70" r="16" fill="none" stroke="#f5b33c" stroke-width="7" stroke-dasharray="9 7"/></g>`,
+ pump:`<g transform="translate(1000 470)"${g}><rect x="-80" y="100" width="170" height="20" fill="#1d2a52"/><path d="M-40 100l40-110 40 110" fill="none" stroke="#1d2a52" stroke-width="10"/><g class="${on?'nod':''}"><rect x="-90" y="-22" width="190" height="20" rx="8" fill="#d6452b"/><path d="M95-30q30 18 0 40" fill="#d6452b"/></g><path d="M80 10v90" stroke="#1d2a52" stroke-width="8"/></g>`,
+ refinery:`<g transform="translate(1220 430)"${g}><rect x="-110" y="70" width="80" height="90" rx="40" fill="#cfd6e6"/><rect x="-20" y="40" width="70" height="120" rx="35" fill="#e3e8f2"/><rect x="70" y="-60" width="22" height="220" fill="#5d6582"/>${on?'<path class="fl" d="M81-60q-18-30 0-60q18 30 0 60z" fill="#f5b33c"/>':''}</g>`,
+ mine:`<g transform="translate(90 450)"${g}><path d="M-120 140q30-170 120-170t120 170z" fill="#7a5a3a"/><path d="M-50 140q0-80 50-80t50 80z" fill="#241a12"/><path d="M-40 70h80M-30 70v70M30 70v70" stroke="#c8a06a" stroke-width="8"/></g>`,
+ tower:`<g transform="translate(1460 300)"${g}><rect x="-60" y="0" width="120" height="290" fill="#1d2a52"/><path d="M-60 0l60-80 60 80z" fill="#f5b33c"/>${[30,80,130,180,230].map(y=>`<rect x="-40" y="${y}" width="80" height="22" fill="#ffd98a99"/>`).join('')}</g>`};
+ return B[k];
+}
+let WALK=[];
+function drawScene(){
+ const n=EMP.length,s=stageOf(n),svg=$('#scene');
+ const stars=Array.from({length:40},(_,i)=>`<circle cx="${(i*397)%1600}" cy="${200+(i*131)%220}" r="${1+i%2}" style="fill:var(--star)"/>`).join('');
+ const loc=STAGES.map((x,i)=>i>s&&i<=s+2?`<text x="${{stall:700,kiosk:470,shop:270,pump:1000,refinery:1220,mine:90,tower:1460}[x.k]}" y="${x.k==='tower'?280:x.k==='pump'?350:380}" text-anchor="middle" font-size="22" font-family="Cairo" font-weight="800" stroke-width="5" style="fill:var(--lockc);stroke:var(--bg)">يفتح بـ ${fmt(x.at)}</text>`:'').join('');
+ svg.innerHTML=`<style>.nod{transform-origin:5px -12px;animation:nod 3s ease-in-out infinite}@keyframes nod{50%{transform:rotate(12deg)}}.fl{animation:fl 1s ease-in-out infinite alternate;transform-origin:81px -60px}@keyframes fl{to{transform:scaleY(1.25)}}text{paint-order:stroke}</style>
+ ${stars}<circle cx="1300" cy="300" r="60" style="fill:var(--sun)" opacity=".9"/>
+ <path d="M0 470q200-80 420-30t480-20 420 10 280-10V700H0z" style="fill:var(--dune)"/>
+ <path d="M0 560q400-40 800-10t800-10V700H0z" style="fill:var(--ground)"/>
+ ${STAGES.map((x,i)=>bld(x.k,i<=s)).join('')}${loc}
+ <image href="ali.png" x="835" y="445" width="120" height="139"/>
+ <text x="895" y="438" text-anchor="middle" font-size="20" font-family="Lalezar,Cairo" fill="#fff" stroke="#1d2a52" stroke-width="5">علي — المدير العام والمديون العام</text>
+ <g id="walkers"></g>`;
+ const pick=[...EMP].sort((a,b)=>pts(b)-pts(a)).slice(0,24).concat(EMP.slice(-24)).filter((e,i,a)=>a.indexOf(e)===i).slice(0,40);
+ const w=$('#walkers');
+ WALK=pick.map((e,i)=>{const h=hash(e.u),y=575+(h%90),sc=.5+(y-575)/260;return{e,x:(h%1500)+50,y,sc,v:(.25+(h%50)/100)*((h>>>4)%2?1:-1)}}).sort((a,b)=>a.y-b.y);
+ w.innerHTML=WALK.map((o,i)=>`<g class="walker" tabindex="0" data-i="${i}" aria-label="${esc(o.e.u)}"><g>${charSVG(o.e.u,o.e.r).replace('<svg','<svg width="100" height="140" x="-50" y="-140"')}</g><text class="tag" y="-150" text-anchor="middle" font-size="22" font-family="Cairo" font-weight="800" fill="#fff" stroke="#1d2a52" stroke-width="5" direction="ltr">@${esc(o.e.u)}</text></g>`).join('');
+ if(!n)w.innerHTML=`<text x="1180" y="640" text-anchor="middle" font-size="26" font-family="Cairo" font-weight="800" style="fill:var(--lockc)">السايت فارغ… بانتظار أول موظف</text>`;
+}
+let last=0;
+function tick(t){const dt=Math.min(50,t-last);last=t;const gs=document.querySelectorAll('#walkers .walker');
+ WALK.forEach((o,i)=>{o.x+=o.v*dt*.06;if(o.x<40||o.x>1560)o.v*=-1;const g=gs[i];if(!g)return;const bob=Math.abs(Math.sin(t/180+i))*4;
+ g.setAttribute('transform',`translate(${o.x.toFixed(1)} ${(o.y-bob).toFixed(1)}) scale(${o.sc.toFixed(2)})`);g.firstElementChild.setAttribute('transform',`scale(${o.v<0?-1:1} 1)`)});
+ requestAnimationFrame(tick)}
+
+/* البطاقة */
+function badge(e){
+ const r=e.r,R=RANKS[r],nx=RANKS[r+1],p=pts(e);
+ const prog=nx?Math.round((p-R.min)/(nx.min-R.min)*100):100;
+ $('#badge').innerHTML=`<div class="badge"><div class="top"><div class="hole"></div>شركة نص استكان للصناعات الثقيلة<br><small style="font-family:Cairo;font-size:13px">بطاقة دخول — Gate Pass</small></div>
+ <div class="ph">${charSVG(e.u,r)}</div><div class="info"><div class="nm">@${esc(e.u)}</div>
+ <p style="text-align:center;margin:6px 0"><span class="rank" style="background:${R.c}">${R.n}</span></p>
+ <div class="stamp">تمت الموافقة<br>الموارد البشرية — فاطمة</div>
+ <dl><dt>رقم الموظف</dt><dd dir="ltr" style="text-align:right">#${String(e.id).padStart(5,'0')}</dd><dt>السكن</dt><dd>كرفان رقم ${e.id}</dd><dt>تاريخ التعيين</dt><dd>${esc(e.d)}</dd><dt>النقاط</dt><dd>${fmt(p)}</dd>
+ <dt>للترقية</dt><dd>${nx?`باقي ${fmt(nx.min-p)} نقطة لـ ${nx.n}`:'وصلت القمة'}</dd></dl>
+ <div class="meter"><i style="width:${prog}%"></i></div><p class="note">ملاحظة الإدارة: ${R.note}</p>
+ <button type="button" class="share" data-id="${e.id}">انسخ رابط بطاقتك وانشره بالستوري</button><p class="demo" id="shareMsg" aria-live="polite"></p></div></div>`;
+ try{history.replaceState(null,"","#e"+e.id)}catch(_){}
+}
+function find(u){u=String(u).trim().replace(/^@/,'').toLowerCase().split('/').filter(Boolean).pop()||'';
+ const e=IDX.get(u),m=$('#msg');
+ if(!u){m.textContent='اكتب يوزرك أول.';return}
+ if(e){badge(e);m.textContent='';const i=WALK.findIndex(o=>o.e===e);if(i>-1)WALK[i].v*=1}
+ else{$('#badge').innerHTML='';m.textContent=`ما لگينا @${u} بين الموظفين بعد. تابع الحساب وعلّق «${DATA.company.keyword||'وظفني'}»، وتنضاف بالتحديث الجاي.`}}
+
+function render(){
+ const n=EMP.length,s=stageOf(n),tp=EMP.reduce((a,e)=>a+pts(e),0);
+ const debt=Math.max(0,(DATA.company.startDebt||250000000)-n*50000-tp*10000);
+ $('#sEmp').textContent=fmt(n);$('#sDebt').textContent=fmt(debt);$('#sStage').textContent=STAGES[s].n;
+ const nx=STAGES[s+1];
+ $('#nextTxt').textContent=nx?`باقي ${fmt(nx.at-n)} موظف حتى يفتح «${nx.n}».`:'وصلنا الإمبراطورية! الدين صار ذكرى.';
+ $('#nextBar').style.width=(nx?Math.round((n-STAGES[s].at)/(nx.at-STAGES[s].at)*100):100)+'%';
+ $('#road').innerHTML=STAGES.map((x,i)=>`<div class="st ${i<s?'done':i===s?'now':'lock'}"><div class="n">${x.n}</div><small>${i?fmt(x.at)+' موظف':'البداية'}</small></div>`).join('');
+ const cnt=RANKS.map((_,i)=>EMP.filter(e=>e.r===i).length),mx=Math.max(1,...cnt);
+ $('#ranks').innerHTML=RANKS.map((x,i)=>`<div class="row"><span><span class="rank" style="background:${x.c}">${x.n}</span></span><span class="bar"><i style="width:${cnt[i]/mx*100}%;background:${x.c}"></i></span><span>${fmt(cnt[i])}</span></div><p class="demo" style="margin:-6px 0 6px">${i?`من ${fmt(x.min)} نقطة`:'متابع جديد'}</p>`).join('');
+ const top=[...EMP].sort((a,b)=>pts(b)-pts(a)).slice(0,10);
+ $('#lb').innerHTML=top.length?top.map((e,i)=>`<li data-u="${esc(e.u)}" tabindex="0"><b>${i+1}</b>${charSVG(e.u,e.r)}<span class="u">@${esc(e.u)}</span><span class="pts">${fmt(pts(e))} نقطة</span></li>`).join(''):'<li class="empty">بعد ماكو موظفين. أول واحد يعلّق يصير موظف الشهر.</li>';
+ $('#hires').innerHTML=EMP.slice(-12).reverse().map(e=>`<button type="button" data-u="${esc(e.u)}">@${esc(e.u)}</button>`).join('')||'<span class="demo">بانتظار أول تعيين.</span>';
+ const ig=DATA.company.instagram||'ai.aliiq';$('#igName').textContent='@'+ig;$('#igLink').href='https://instagram.com/'+encodeURIComponent(ig);$('#kw').textContent=DATA.company.keyword||'وظفني';
+ $('#upd').textContent=(demo?'بيانات تجريبية للعرض فقط. ':'')+(DATA.updated?`آخر تحديث للموظفين: ${DATA.updated}`:'');
+ drawScene();
+ if(window.NOS3D)NOS3D.update();
+}
+function load(list){EMP=list.map((a,i)=>{const e={u:a[0],c:+a[1]||0,l:+a[2]||0,d:a[3]||'',id:i+1};e.r=rankOf(pts(e));return e});IDX=new Map(EMP.map(e=>[e.u,e]));render()}
+
+window.NOS={emp:()=>EMP,pts,stageOf,charSVG,STAGES,RANKS,fmt,pick:e=>{badge(e);$('#find').scrollIntoView({behavior:'smooth'})}};
+$('#sf').addEventListener('submit',ev=>{ev.preventDefault();find($('#q').value)});
+document.addEventListener('click',ev=>{const w=ev.target.closest('.walker');if(w){const o=WALK[+w.dataset.i];badge(o.e);$('#find').scrollIntoView({behavior:'smooth'});return}
+ const u=ev.target.closest('[data-u]');if(u){$('#q').value=u.dataset.u;find(u.dataset.u);$('#find').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const u=ev.target.closest&&ev.target.closest('[data-u],.walker');if(u)u.click()}});
+$('#demoBtn').addEventListener('click',()=>{const A=['ahmed','zahraa','hussein','noor','mustafa','fatima','ali','sajjad','maryam','haider','zainab','abbas','rusul','karrar','huda','yousif'];
+ const L=Array.from({length:400},(_,i)=>{const h=hash('d'+i);const u=A[h%16]+'_'+['basra','iq','iraq','964','x','07'][h%6]+(h%900);const c=h%9===0?(h>>>4)%70:(h>>>4)%8;return[u,c,(h>>>8)%40,'2026-12-0'+(1+h%9)]});
+ demo=!demo;$('#demoBtn').textContent=demo?'رجّع البيانات الحقيقية':'جرّب الموقع بـ 400 موظف تجريبي';demo?load(L):load(DATA.employees||[])});
+
+function route(){const m=/^#e(\d+)$/.exec(location.hash);let e=m&&EMP[+m[1]-1];
+ if(!e){try{const u=new URLSearchParams(location.search).get('u');if(u)e=IDX.get(u.replace(/^@/,'').toLowerCase())}catch(_){}}
+ if(e){badge(e);$('#q').value=e.u;setTimeout(()=>$('#find').scrollIntoView({behavior:'smooth'}),300)}}
+addEventListener('hashchange',route);
+document.addEventListener('click',ev=>{const b=ev.target.closest('.share');if(!b)return;const url=location.href.split('#')[0].split('?')[0]+'#e'+b.dataset.id;
+ const ok=()=>{$('#shareMsg').textContent='انتسخ الرابط: '+url};const no=()=>{$('#shareMsg').textContent='انسخ هذا الرابط: '+url};
+ try{navigator.clipboard.writeText(url).then(ok,no)}catch(_){no()}});
+load([]);requestAnimationFrame(tick);
+fetch('data/employees.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;load(d.employees||[]);route()}).catch(()=>{$('#upd').textContent='ما گدرنا نقرا ملف الموظفين. شغّل الموقع من «شغل_الموقع.bat».'});
+}
+</script>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js"}}</script>
+<script type="module" src="scene3d.js"></script>
+</body>
+</html>
